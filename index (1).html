@@ -1,0 +1,33 @@
+public class Bomb : MonoBehaviour
+{
+    public float timer = 2f;
+
+    void Start()
+    {
+        Invoke("Explode", timer);
+    }
+
+    void Explode()
+    {
+        // Criar explosão em cruz
+        Raycast(Vector2.up);
+        Raycast(Vector2.down);
+        Raycast(Vector2.left);
+        Raycast(Vector2.right);
+
+        Destroy(gameObject);
+    }
+
+    void Raycast(Vector2 direction)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, 2f);
+
+        if (hit.collider != null)
+        {
+            if (hit.collider.CompareTag("Breakable"))
+            {
+                Destroy(hit.collider.gameObject);
+            }
+        }
+    }
+}
